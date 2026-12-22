@@ -694,12 +694,7 @@ function node_detect_manif_version () {
   local MANI="$1/$MANI_BFN"
   local RESO="$(node_resolve "$MANI" 2>/dev/null)"
   [ -f "$RESO" ] || return 4$(echo "E: $FUNCNAME: Cannot find $MANI" >&2)
-
-  # Some modules are not meant to be published to npm. We can still manage
-  # them as URL dependencies if their `package.json` gives a top-level
-  # field `npmInstallUrl`:
-  echo 'var m = require(process.env.RESO), iu = (m.npmInstallUrl || false);' \
-    'console.log(iu.default || m.version);' | RESO="$RESO" nodejs
+  MANIF="$RESO" nodejs "$SELFPATH"/manif_guess_dep_spec.js
 }
 
 
