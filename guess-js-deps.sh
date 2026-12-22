@@ -692,7 +692,7 @@ function node_detect_manif_version () {
   # We can't easily cache the results here from the inside,
   # because this function is meant to run in a subshell.
   local MANI="$1/$MANI_BFN"
-  local RESO="$(node_resolve "$MANI")"
+  local RESO="$(node_resolve "$MANI" 2>/dev/null)"
   [ -f "$RESO" ] || return 4$(echo "E: $FUNCNAME: Cannot find $MANI" >&2)
 
   # Some modules are not meant to be published to npm. We can still manage
@@ -882,7 +882,7 @@ function guess_one_dep_type () {
   if [ -z "$DEP_VER" ]; then
     DEP_VER="${RESOLVE_CACHE[$REQ_MOD?ver]}"
     if [ -z "$DEP_VER" ]; then
-      DEP_VER="$(node_detect_manif_version "$REQ_MOD" 2>/dev/null)"
+      DEP_VER="$(node_detect_manif_version "$REQ_MOD")"
       if [ -z "$DEP_VER" ]; then
         DEP_VER='?unknown?'
         RESOLVE_CACHE['?unknown?']+=" $REQ_MOD"
